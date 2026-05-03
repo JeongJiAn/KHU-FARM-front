@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:khu_farm/screens/chatbot.dart';
 
+import '../../shared/widgets/top_norch_header.dart';
+
 const Color highlightColor = Color(0xFFE5533D);
 const Color titleColor = Color(0xFF333333);
 const Color textColor = Color(0xFF555555);
@@ -83,107 +85,7 @@ class ConsumerLaicosScreen extends StatelessWidget {
 
       body: Stack(
         children: [
-          // 노치 배경
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: statusBarHeight + screenHeight * 0.06,
-            child: Image.asset('assets/notch/morning.png', fit: BoxFit.cover),
-          ),
-
-          // 우상단 이미지
-          Positioned(
-            top: 0,
-            right: 0,
-            height: statusBarHeight * 1.2,
-            child: Image.asset(
-              'assets/notch/morning_right_up_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-
-          // 좌하단 이미지
-          Positioned(
-            top: statusBarHeight,
-            left: 0,
-            height: screenHeight * 0.06,
-            child: Image.asset(
-              'assets/notch/morning_left_down_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-
-          Positioned(
-            top: statusBarHeight,
-            height: statusBarHeight + screenHeight * 0.02,
-            left: screenWidth * 0.05,
-            right: screenWidth * 0.05,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamedAndRemoveUntil(
-                      context,
-                      '/consumer/main',
-                      (route) => false,
-                    );
-                  },
-                  child: const Text(
-                    'KHU:FARM',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'LogoFont',
-                      fontSize: 22,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/consumer/notification/list',
-                        );
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/notice.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/dib/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/dibs.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/cart/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/cart.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+          ConsumerTopNotchHeader(),
 
           Padding(
             padding: EdgeInsets.only(top: statusBarHeight + screenHeight * 0.07),
@@ -263,6 +165,7 @@ class ConsumerLaicosScreen extends StatelessWidget {
                               _MemberItem(member: Member('안소연', '테크 프로덕트팀 기획/제반 영역 총괄(PM)')),
                               _MemberItem(member: Member('김성욱', '경희대학교 컴퓨터공학과 졸업예정, 개발자')),
                               _MemberItem(member: Member('정지안', '경희대학교 컴퓨터공학과 석사과정, 개발자')),
+                              _MemberItem(member: Member('김재욱', '경희대학교 컴퓨터공학과 재학생, 개발자')),
                               _MemberItem(member: Member('서은지', '경희대학교 시각디자인학과 졸업, 디자이너')),
                               _MemberItem(member: Member('양희창', '테크 프로덕트팀 대외협력/마케팅')),
                               _MemberItem(member: Member('차연지', '테크 프로덕트팀 대외협력/마케팅')),
@@ -451,10 +354,21 @@ class _MemberItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // role에 "개발자" 또는 "디자이너"가 들어있으면 이름을 파란색으로 표시
+    final bool isDevOrDesigner =
+        member.role.contains('개발자') || member.role.contains('디자이너');
+
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(member.name, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: titleColor)),
+        Text(
+          member.name,
+          style: TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.bold,
+            color: isDevOrDesigner ? Colors.indigoAccent : titleColor,
+          ),
+        ),
         const SizedBox(width: 8),
         Expanded(child: Text(member.role, style: const TextStyle(fontSize: 14, color: textColor, height: 1.3))),
       ],

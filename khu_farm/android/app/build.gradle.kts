@@ -35,11 +35,11 @@ android {
         applicationId = "com.laicos.khufarm"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 23
+        minSdk = flutter.minSdkVersion
         ndkVersion = "28.0.13004108"
         targetSdk = flutter.targetSdkVersion
-        versionCode = flutter.versionCode
-        versionName = flutter.versionName
+        versionCode = 19
+        versionName = "1.0.9"
     }
 
     signingConfigs {
@@ -65,6 +65,7 @@ android {
 dependencies {
   implementation(platform("com.google.firebase:firebase-bom:34.1.0"))
   implementation("com.google.firebase:firebase-analytics")
+  implementation("com.google.firebase:firebase-messaging")
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }
 

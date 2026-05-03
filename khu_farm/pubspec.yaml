@@ -1,8 +1,7 @@
 name: khu_farm
 description: "KHU:FARM"
 publish_to: 'none'
-
-version: 1.0.2+12
+version: 1.0.9+19
 
 environment:
   sdk: ^3.7.2
@@ -60,10 +59,19 @@ flutter:
   fonts:
     - family: LogoFont
       fonts:
-        - asset: assets/fonts/RixInooAriDuri Regular.ttf
+        - asset: assets/fonts/RixInooAriDuri-Regular.ttf
     - family: default
       fonts:
+        - asset: assets/fonts/PRETENDARD-REGULAR.OTF
+          weight: 400
         - asset: assets/fonts/PRETENDARD-MEDIUM.OTF
+          weight: 500
+        - asset: assets/fonts/PRETENDARD-BOLD.OTF
+          weight: 700
+        - asset: assets/fonts/PRETENDARD-EXTRABOLD.OTF
+          weight: 800
+        - asset: assets/fonts/PRETENDARD-BLACK.OTF
+          weight: 900
 
   assets:
     - assets/splash/splash.png
@@ -82,6 +90,8 @@ flutter:
     - assets/icons/mandarin.png
     - assets/icons/tangor.png
     - assets/icons/korean_melon.png
+    - assets/icons/pear.png
+    - assets/icons/gift.png
     - assets/mascot/main_mascot.png
     - assets/bottom_navigator/unselect/daily.png
     - assets/bottom_navigator/unselect/stock.png

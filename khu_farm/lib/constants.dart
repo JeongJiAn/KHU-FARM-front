@@ -13,13 +13,13 @@ const fruitsCategory = [
   },
   {
     "fruitId": 3,
-    "fruitName": "참외",
-    "fruitIcon": "assets/icons/korean_melon.png",
+    "fruitName": "배",
+    "fruitIcon": "assets/icons/pear.png",
   },
   {
     "fruitId": 4,
-    "fruitName": "만감류",
-    "fruitIcon": "assets/icons/tangor.png",
+    "fruitName": "선물",
+    "fruitIcon": "assets/icons/gift.png",
   },
 ];
 

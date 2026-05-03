@@ -9,6 +9,8 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:khu_farm/constants.dart';
 
+import '../../../shared/widgets/top_norch_header.dart';
+
 class ConsumerHarvestScreen extends StatefulWidget {
   const ConsumerHarvestScreen({super.key});
 
@@ -59,6 +61,14 @@ class _ConsumerHarvestScreenState extends State<ConsumerHarvestScreen> {
                   clipBehavior: Clip.none, // Stack 밖으로 이미지가 나갈 수 있도록 설정
                   alignment: Alignment.center,
                   children: [
+                    // 마스코트 이미지
+                    Positioned(
+                      bottom: 25, // 버튼 위로 살짝 올라오도록 위치 조정
+                      child: Image.asset(
+                        'assets/mascot/main_mascot.png', // TODO: 실제 마스코트 이미지 경로 확인
+                        height: 80,
+                      ),
+                    ),
                     // '닫기' 버튼
                     SizedBox(
                       width: double.infinity,
@@ -75,14 +85,6 @@ class _ConsumerHarvestScreenState extends State<ConsumerHarvestScreen> {
                           ),
                         ),
                         child: const Text('닫기', style: TextStyle(fontSize: 16)),
-                      ),
-                    ),
-                    // 마스코트 이미지
-                    Positioned(
-                      bottom: 25, // 버튼 위로 살짝 올라오도록 위치 조정
-                      child: Image.asset(
-                        'assets/mascot/main_mascot.png', // TODO: 실제 마스코트 이미지 경로 확인
-                        height: 80,
                       ),
                     ),
                   ],
@@ -339,107 +341,7 @@ class _ConsumerHarvestScreenState extends State<ConsumerHarvestScreen> {
 
       body: Stack(
         children: [
-          // 노치 배경
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: statusBarHeight + screenHeight * 0.06,
-            child: Image.asset('assets/notch/morning.png', fit: BoxFit.cover),
-          ),
-
-          // 우상단 이미지
-          Positioned(
-            top: 0,
-            right: 0,
-            height: statusBarHeight * 1.2,
-            child: Image.asset(
-              'assets/notch/morning_right_up_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-
-          // 좌하단 이미지
-          Positioned(
-            top: statusBarHeight,
-            left: 0,
-            height: screenHeight * 0.06,
-            child: Image.asset(
-              'assets/notch/morning_left_down_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-
-          Positioned(
-            top: statusBarHeight,
-            height: statusBarHeight + screenHeight * 0.02,
-            left: screenWidth * 0.05,
-            right: screenWidth * 0.05,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamedAndRemoveUntil(
-                      context,
-                      '/consumer/main',
-                      (route) => false,
-                    );
-                  },
-                  child: const Text(
-                    'KHU:FARM',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'LogoFont',
-                      fontSize: 22,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/consumer/notification/list',
-                        );
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/notice.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/dib/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/dibs.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/cart/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/cart.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+          ConsumerTopNotchHeader(),
 
           Positioned(
             top: statusBarHeight + screenHeight * 0.06 + 20,

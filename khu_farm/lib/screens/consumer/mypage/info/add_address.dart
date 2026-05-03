@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:khu_farm/constants.dart';
 import 'package:khu_farm/services/storage_service.dart';
 
+import '../../../../shared/widgets/top_norch_header.dart';
+
 class ConsumerAddAddressScreen extends StatefulWidget {
   const ConsumerAddAddressScreen({super.key});
 
@@ -140,103 +142,7 @@ class _ConsumerAddAddressScreenStatus extends State<ConsumerAddAddressScreen> {
       extendBodyBehindAppBar: true,
       body: Stack(
         children: [
-          // 노치 배경
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            height: statusbarHeight + screenHeight * 0.06,
-            child: Image.asset('assets/notch/morning.png', fit: BoxFit.cover),
-          ),
-          Positioned(
-            top: 0,
-            right: 0,
-            height: statusbarHeight * 1.2,
-            child: Image.asset(
-              'assets/notch/morning_right_up_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-          Positioned(
-            top: statusbarHeight,
-            left: 0,
-            height: screenHeight * 0.06,
-            child: Image.asset(
-              'assets/notch/morning_left_down_cloud.png',
-              fit: BoxFit.cover,
-              alignment: Alignment.topRight,
-            ),
-          ),
-
-          Positioned(
-            top: statusbarHeight,
-            height: statusbarHeight + screenHeight * 0.02,
-            left: screenWidth * 0.05,
-            right: screenWidth * 0.05,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                GestureDetector(
-                  onTap: () {
-                    Navigator.pushNamedAndRemoveUntil(
-                      context,
-                      '/consumer/main',
-                      (route) => false,
-                    );
-                  },
-                  child: const Text(
-                    'KHU:FARM',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontFamily: 'LogoFont',
-                      fontSize: 22,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                Row(
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(
-                          context,
-                          '/consumer/notification/list',
-                        );
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/notice.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/dib/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/dibs.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushNamed(context, '/consumer/cart/list');
-                      },
-                      child: Image.asset(
-                        'assets/top_icons/cart.png',
-                        width: 24,
-                        height: 24,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
+          ConsumerTopNotchHeader(),
 
           // 콘텐츠
           Padding(
@@ -431,30 +337,31 @@ class _SuccessDialog extends StatelessWidget {
         child: Material(
           borderRadius: BorderRadius.circular(16),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(40, 40, 40, 40),
-            child: Stack(
-              clipBehavior: Clip.none,
+            padding: const EdgeInsets.all(40),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                Positioned(
-                  right: 8,
-                  top: 13,
-                  child: Image.asset(
-                    'assets/mascot/login_mascot.png',
-                    width: 50,
-                    height: 50,
-                  ),
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
+                const Text('배송지가 성공적으로 추가되었습니다.'),
+                const SizedBox(height: 30),
+
+                // 🔑 버튼과 마스코트를 같은 Stack 안에 배치
+                Stack(
+                  clipBehavior: Clip.none,
                   children: [
-                    const Text('배송지가 성공적으로 추가되었습니다.'),
-                    const SizedBox(height: 30),
+                    Positioned(
+                      right: -0, // 버튼 기준 우측으로 살짝
+                      top: -30,   // 버튼 기준 위로 살짝
+                      child: Image.asset(
+                        'assets/mascot/login_mascot.png',
+                        width: 50,
+                        height: 50,
+                      ),
+                    ),
                     SizedBox(
                       width: double.infinity,
                       height: 48,
                       child: ElevatedButton(
                         onPressed: () {
-                          // Pop the dialog, then pop the add_address screen
                           Navigator.of(context).pop();
                           Navigator.of(context).pop();
                         },

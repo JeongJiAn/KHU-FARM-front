@@ -8,6 +8,7 @@ import 'package:khu_farm/constants.dart';
 import 'package:khu_farm/services/storage_service.dart';
 import 'package:khu_farm/model/fruit.dart';
 import 'package:khu_farm/model/farm.dart';
+import 'package:khu_farm/shared/widgets/daily/category_icon.dart';
 
 class FarmerStockScreen extends StatefulWidget {
   const FarmerStockScreen({super.key});
@@ -575,7 +576,6 @@ class _FarmerStockScreenState extends State<FarmerStockScreen> {
                     indicatorColor: Colors.black,
                     tabs: const [Tab(text: '과일별'), Tab(text: '농가별')],
                   ),
-                  const SizedBox(height: 16),
 
                   // 탭뷰: Expanded로 감싸기
                   Expanded(
@@ -585,31 +585,44 @@ class _FarmerStockScreenState extends State<FarmerStockScreen> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                for (var category in fruitsCategory)
-                                  GestureDetector(
-                                    onTap: () {
-                                      Navigator.pushNamed(
-                                        context,
-                                        '/farmer/stock/fruit',
-                                        arguments: {
-                                          // category 맵에서 fruitId를 가져옵니다.
-                                          'fruitId': category['fruitId'],
-                                          // wholesale 값은 1로 고정합니다.
-                                          'wholesale': 1,
-                                        },
-                                      );
-                                    },
-                                    child: _CategoryIcon(
-                                      // category 맵에서 icon 경로를 가져옵니다.
-                                      iconPath: category['fruitIcon'] as String,
-                                    ),
+                            SizedBox(height: 8,),
+                            LayoutBuilder(
+                              builder: (context, constraints) {
+                                int crossAxisCount = 4;
+
+                                return GridView.builder(
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  padding: EdgeInsets.all(0), // 전체 padding 줄임
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: crossAxisCount,
+                                    crossAxisSpacing: 2, // 여백 최소화
+                                    mainAxisSpacing: 0,
+                                    childAspectRatio: 1.8, // 거의 정사각형
                                   ),
-                              ],
+                                  itemCount: fruitsCategory.length,
+                                  itemBuilder: (context, index) {
+                                    final category = fruitsCategory[index];
+                                    return GestureDetector(
+                                      onTap: () {
+                                        Navigator.pushNamed(
+                                          context,
+                                          '/consumer/daily/fruit',
+                                          arguments: {
+                                            'fruitId': category['fruitId'],
+                                            'wholesale': 2,
+                                          },
+                                        );
+                                      },
+                                      child: CategoryIcon(
+                                        iconPath: category['fruitIcon'] as String,
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 8),
                             Container(
                               decoration: BoxDecoration(
                                 color: Colors.white,
@@ -820,16 +833,6 @@ class _NavItem extends StatelessWidget {
         children: [Image.asset(iconPath, width: size, height: size)],
       ),
     );
-  }
-}
-
-class _CategoryIcon extends StatelessWidget {
-  final String iconPath;
-  const _CategoryIcon({required this.iconPath});
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(children: [Image.asset(iconPath, width: 48, height: 48)]);
   }
 }
 
